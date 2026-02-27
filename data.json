@@ -1,0 +1,121 @@
+{
+  "players": [
+    {
+      "id": "敦",
+      "name": "敦",
+      "total_money": 860,
+      "total_hu": 14,
+      "total_zimo": 4,
+      "total_dianpao": 8,
+      "games_played": 2
+    },
+    {
+      "id": "夏",
+      "name": "夏",
+      "total_money": -80,
+      "total_hu": 14,
+      "total_zimo": 3,
+      "total_dianpao": 6,
+      "games_played": 2
+    },
+    {
+      "id": "猴",
+      "name": "猴",
+      "total_money": -80,
+      "total_hu": 5,
+      "total_zimo": 3,
+      "total_dianpao": 6,
+      "games_played": 1
+    },
+    {
+      "id": "劉",
+      "name": "劉",
+      "total_money": -605,
+      "total_hu": 6,
+      "total_zimo": 1,
+      "total_dianpao": 9,
+      "games_played": 2
+    },
+    {
+      "id": "貴",
+      "name": "貴",
+      "total_money": -95,
+      "total_hu": 2,
+      "total_zimo": 0,
+      "total_dianpao": 1,
+      "games_played": 1
+    }
+  ],
+  "games": [
+    {
+      "id": "5ae08b45-1f3b-4b68-aad5-29bfc459b3b3",
+      "group_id": "test-group-123",
+      "timestamp": 1772206174192,
+      "records": [
+        {
+          "player_id": "敦",
+          "money_change": 660,
+          "hu": 7,
+          "zimo": 2,
+          "dianpao": 4
+        },
+        {
+          "player_id": "夏",
+          "money_change": -75,
+          "hu": 8,
+          "zimo": 2,
+          "dianpao": 1
+        },
+        {
+          "player_id": "猴",
+          "money_change": -80,
+          "hu": 5,
+          "zimo": 3,
+          "dianpao": 6
+        },
+        {
+          "player_id": "劉",
+          "money_change": -505,
+          "hu": 3,
+          "zimo": 0,
+          "dianpao": 5
+        }
+      ]
+    },
+    {
+      "id": "6de63ee3-14c9-49e9-b190-0af162ecb693",
+      "group_id": "test-group-123",
+      "timestamp": 1772206176004,
+      "records": [
+        {
+          "player_id": "夏",
+          "money_change": -5,
+          "hu": 6,
+          "zimo": 1,
+          "dianpao": 5
+        },
+        {
+          "player_id": "貴",
+          "money_change": -95,
+          "hu": 2,
+          "zimo": 0,
+          "dianpao": 1
+        },
+        {
+          "player_id": "敦",
+          "money_change": 200,
+          "hu": 7,
+          "zimo": 2,
+          "dianpao": 4
+        },
+        {
+          "player_id": "劉",
+          "money_change": -100,
+          "hu": 3,
+          "zimo": 1,
+          "dianpao": 4
+        }
+      ]
+    }
+  ]
+}
