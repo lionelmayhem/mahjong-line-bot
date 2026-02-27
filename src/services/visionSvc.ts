@@ -11,7 +11,7 @@ export class VisionService {
      * using Gemini 2.5 Flash Lite.
      * Returns a strictly typed array of 4 unified provisional player records.
      */
-    static async parseGameImages(imageBuffers: Buffer[], mimeType: string = 'image/jpeg'): Promise<Omit<GameRecord, 'player_id'> & { name: string }[]> {
+    static async parseGameImages(imageBuffers: Buffer[], mimeType: string = 'image/jpeg'): Promise<Array<Omit<GameRecord, 'player_id'> & { name: string }>> {
         if (imageBuffers.length !== 2) {
             throw new Error("Exactly 2 images are required for a complete game analysis.");
         }
@@ -20,10 +20,13 @@ export class VisionService {
             const prompt = `
 You are an expert at parsing Mahjong result screens. 
 I have provided TWO images from the exact same game session.
+
+CRITICAL INSTRUCTION: If the provided images DO NOT appear to be valid Mahjong game statistic/scoreboards, or if they are just unrelated/random photos, you MUST immediately return exactly:
+{ "players": [] }
+
+Otherwise, your job is to match the players across both images and combine their data.
 - One image is the "Statistics" board showing columns for 胡牌 (hu), 自摸 (zimo), and 放槍 (dianpao) for 4 players.
 - The other image is the "Money/Score" board showing 1位, 2位, etc., with large positive/negative score numbers for the SAME 4 players.
-
-Your job is to match the players across both images and combine their data.
 - Emojis might differ slightly or be missing between images; match them based on the core Chinese characters.
 - Return EXACTLY 4 player entries.
 - Ensure the sum of all "money" fields equals exactly 0. 
@@ -77,8 +80,12 @@ Return ONLY raw JSON matching this structure:
             const cleanedText = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
             const parsed = JSON.parse(cleanedText);
 
+            if (parsed.players && Array.isArray(parsed.players) && parsed.players.length === 0) {
+                throw new Error("提供的圖片似乎不是麻將遊戲的結算畫面，請重新上傳兩張正確的截圖。");
+            }
+
             if (!parsed.players || !Array.isArray(parsed.players) || parsed.players.length !== 4) {
-                throw new Error("AI failed to extract exactly 4 players consistently.");
+                throw new Error("AI 無法正確分析圖中的四名玩家成績，請確認截圖是否清晰完整。");
             }
 
             return parsed.players.map((p: any) => ({

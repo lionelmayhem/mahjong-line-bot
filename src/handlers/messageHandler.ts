@@ -78,28 +78,25 @@ export class MessageHandler {
             const buffer2 = groupState.imageBuffer2!;
 
             try {
-                // 3. Acknowledge Receipt
-                await LineService.replyText(event.replyToken, `⏳ 已收到兩張截圖，正在讓 AI 結算中...`);
+                // We shouldn't send a "loading" reply because LINE only allows 1 reply per token, 
+                // and Push messages have a strict free-tier limit. So we just wait and reply with the final result.
 
-                // 4. Send both buffers to Gemini 2.5 Flash Lite simultaneously
+                // 3. Send both buffers to Gemini 2.5 Flash Lite simultaneously
                 const unifiedRecords = await VisionService.parseGameImages([buffer1, buffer2]);
 
-                // 5. Transaction/Validation execution
+                // 4. Transaction/Validation execution
                 await GameService.validateAndCommitGame(groupId, unifiedRecords as any);
 
-                // 6. Reply with success leaderboard
+                // 5. Reply with success leaderboard
                 const leaderboard = await CommandHandler.handleLeaderboard();
+                await LineService.replyText(event.replyToken, `✅ 結算成功！\n\n${leaderboard}`);
 
-                // Use the push API instead of reply because we already replied
-                // (LINE only allows 1 reply per event token)
-                // For simplicity, we can respond on the same Webhook token if we haven't
-                // But since we replied above, we would need to push. To avoid changing the lineSvc, 
-                // we'll just skip the pure "loading" message and do it all in one reply token to save time.
             } catch (err: any) {
                 // Respond Validation Failure
                 console.error(err);
+                await LineService.replyText(event.replyToken, `❌ 結算發生錯誤：\n${err?.message || '未知錯誤'}`);
             } finally {
-                // 7. Reset state for next game
+                // 6. Reset state for next game
                 StateService.resetState(groupId);
             }
 
